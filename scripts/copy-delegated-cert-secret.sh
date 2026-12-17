@@ -1,38 +1,38 @@
 #!/usr/bin/env bash
 #
-# Copy the *.contoai.site wildcard TLS secret from the contoai cluster to the
+# Copy the *.delegated.site wildcard TLS secret from the delegated cluster to the
 # r415 cluster.
 #
 # Why: r415 is the single public edge (UDM Pro forwards 443 -> r415) and it
-# terminates TLS for contoai.site, but r415 has no DNS-01 credentials for the
-# contoai.site zone (Loopia lives on the contoai cluster). The certificate is
-# therefore issued/renewed by cert-manager on contoai and mirrored here.
+# terminates TLS for delegated.site, but r415 has no DNS-01 credentials for the
+# delegated.site zone (Loopia lives on the delegated cluster). The certificate is
+# therefore issued/renewed by cert-manager on delegated and mirrored here.
 #
 # Adapted from scripts/copy-cert-secret.sh, but cross-cluster and driven by
 # kubectl contexts:
-#   contoai  -> source (issued by cert-manager, namespace istio-gateway)
+#   delegated  -> source (issued by cert-manager, namespace istio-gateway)
 #   r415     -> target (consumed via SDS by the ingress gateway, namespace istio-system)
 #
-# Renewal is manual: cert-manager rotates the secret on contoai, so re-run this
+# Renewal is manual: cert-manager rotates the secret on delegated, so re-run this
 # script (or schedule it as a CronJob) when the certificate renews.
 #
 # Usage:
-#   ./copy-contoai-cert-secret.sh            # copy
-#   DRY_RUN=true ./copy-contoai-cert-secret.sh
+#   ./copy-delegated-cert-secret.sh            # copy
+#   DRY_RUN=true ./copy-delegated-cert-secret.sh
 #
 # Overrides:
-#   SOURCE_CONTEXT (contoai), SOURCE_NAMESPACE (istio-gateway), SOURCE_SECRET (contoai-site-wildcard-tls)
-#   TARGET_CONTEXT (r415),    TARGET_NAMESPACE (istio-system),  TARGET_SECRET (contoai-site-wildcard-tls)
+#   SOURCE_CONTEXT (delegated), SOURCE_NAMESPACE (istio-gateway), SOURCE_SECRET (delegated-site-wildcard-tls)
+#   TARGET_CONTEXT (r415),    TARGET_NAMESPACE (istio-system),  TARGET_SECRET (delegated-site-wildcard-tls)
 
 set -euo pipefail
 
-SOURCE_CONTEXT="${SOURCE_CONTEXT:-contoai}"
+SOURCE_CONTEXT="${SOURCE_CONTEXT:-delegated}"
 SOURCE_NAMESPACE="${SOURCE_NAMESPACE:-istio-gateway}"
-SOURCE_SECRET="${SOURCE_SECRET:-contoai-site-wildcard-tls}"
+SOURCE_SECRET="${SOURCE_SECRET:-delegated-site-wildcard-tls}"
 
 TARGET_CONTEXT="${TARGET_CONTEXT:-r415}"
 TARGET_NAMESPACE="${TARGET_NAMESPACE:-istio-system}"
-TARGET_SECRET="${TARGET_SECRET:-contoai-site-wildcard-tls}"
+TARGET_SECRET="${TARGET_SECRET:-delegated-site-wildcard-tls}"
 
 DRY_RUN="${DRY_RUN:-false}"
 
