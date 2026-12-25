@@ -94,6 +94,8 @@ else
 	log "--no-ci: namespace teknoir-ci and Secret github-ci skipped"
 fi
 ns stunner-system disabled
+# SeaweedFS (gitops charts/seaweedfs), which also sets the other labels; platform-secrets writes its keys here
+ns teknoir-storage disabled
 log "namespaces ready"
 
 # 2. external credentials --------------------------------------------------------------
