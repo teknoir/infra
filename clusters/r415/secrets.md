@@ -26,6 +26,7 @@ A rebuilt cluster gets back only what its minter recreates. The "rebuild" column
 | `teknoir-auth/keycloak-client-secrets`, `keycloak-db-secret`, `oauth2-proxy-secret`, `oauth2-proxy-redis-secret` | gitops `charts/platform-secrets` (Jobs `platform-secrets-ensure`/`-resync`) |
 | `teknoir-system/harbor-oidc-secret`, `backstage-keycloak-secrets`, `harbor-secret`, `argocd-oidc-secret`, `backstage-postgres-secrets` | `charts/platform-secrets` |
 | `stunner-system/stunner-auth-secret` | `charts/platform-secrets` |
+| `teknoir-storage/seaweedfs-admin` (S3 and IAM admin), `teknoir-storage/seaweedfs-security` (signing keys between the SeaweedFS parts) | `charts/platform-secrets` |
 | `teknoir-system/harbor-registry-auth`, `harbor-token-service` | `charts/harbor` (registry-auth script; cert-manager for the token-service key pair) |
 | `teknoir-system/harbor-devhost-ci`, `harbor-nodes-pull`, `harbor-teamspace-pull` | `charts/harbor` harbor-config (robot accounts; never expire) |
 | `platform/harbor-read` (from P4.5) | rendered empty by `charts/kargo-config`, filled by harbor-config (robot `kargo`, created 2026-11-24) |
@@ -43,6 +44,7 @@ A rebuilt cluster gets back only what its minter recreates. The "rebuild" column
 | `cert-manager/cert-manager-webhook-ca`, `letsencrypt-dns-account-key`, `godaddy-webhook-ca`, `godaddy-webhook-webhook-tls` | cert-manager and the godaddy-webhook subchart |
 | `kubevirt/kubevirt-*` (14), `cdi/cdi-*` (8) | virt-operator, cdi-operator |
 | `kube-system/k3s-serving`, `kube-system/r415.node-password.k3s` | k3s |
+| `<teamspace>/shared-storage-s3` | profile-controller (plugin SharedStorage: the S3 key of the teamspace's bucket; deleting it makes a new key) |
 | `teknoir-ztna/wgt-*` | device-controller (per-device ZTNA tokens) |
 | `teknoir-demo-vdev/tb-scout-cloudinit` | device-controller (virtual device cloud-init) |
 | `teknoir-demo/robot-*-k3s` | device-controller (per-robot k3s join) |
